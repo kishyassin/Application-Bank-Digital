@@ -1,0 +1,20 @@
+<div class="container d-flex justify-content-center align-items-center">
+  <div class="card mt-2 w-50 ">
+    <div class="card-header">
+      <h3>Authentication</h3>
+    </div>
+    <div class="card-body d-flex justify-content-center align-items-center">
+      <form [formGroup]="loginFormGroup" (ngSubmit)="login()" class="w-50">
+       <div class="mb-2">
+         <label class="form-label">UserName:</label>
+         <input type="text" formControlName="name" class="form-control" placeholder="username">
+       </div>
+        <div class="mb-2">
+          <label class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control" placeholder="..........">
+        </div>
+        <button type="submit" class="btn btn-primary w-25">login</button>
+      </form>
+    </div>
+  </div>
+</div>

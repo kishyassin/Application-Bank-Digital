@@ -1,0 +1,70 @@
+<div class="container mt-1">
+
+  <ng-container *ngIf="customers | async as listCustomers; else failurerLoading">
+    <div class="card mt-2">
+      <div class="card-header">
+        <h3>Customers</h3>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="searchFormGroup" (ngSubmit)="handleSearchCustomers()">
+          <div class="input-group">
+            <label class="input-group-text"> keyword </label>
+            <input type="text" formControlName="keyword" placeholder="Search by name or email..." class="form-control">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-search text-black"></i>
+            </button>
+          </div>
+        </form>
+
+        <table class="table">
+          <thead>
+          <tr>
+            <th>Id</th><th>Name</th><th>Email</th><th>Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+            @for (c of customers | async; track c.id) {
+              <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.name }}</td>
+                <td>{{ c.email }}</td>
+                <td>
+                  <div>
+                    <button class="btn btn-danger" (click)="handleDeleteCustomer(c.id)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                    <button class="btn btn-primary ms-1" (click)="handleCustomerAccounts(c)">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+
+                </td>
+              </tr>
+            } @empty {
+              @if (!error) {
+                <tr>
+                  <td colspan="4" class="text-center text-muted py-4">
+                    <i class="bi bi-inbox me-2"></i>No customers found.
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #failurerLoading>
+    <ng-container *ngIf="error; else loading">
+      <div class="text-danger">
+        {{error}}
+      </div>
+    </ng-container>
+    <ng-template #loading>
+      <div> loading .....</div>
+    </ng-template>
+  </ng-template>
+
+
+
+</div>

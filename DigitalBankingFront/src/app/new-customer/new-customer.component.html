@@ -1,0 +1,33 @@
+<div class="container mt-2">
+  <div class="card">
+
+    <div class="card-body">
+      <form [formGroup]="saveCustomerForm" (ngSubmit)="handleSaveCustomer()">
+        <div class="mb-3">
+          <label for="exampleInputName" class="form-label">Name</label>
+          <input type="text" formControlName="name" class="form-control" id="exampleInputName" placeholder="omar khabou">
+          @if (saveCustomerForm.controls['name'].touched && saveCustomerForm.controls['name'].errors?.['required']) {
+            <span class="text-danger">Name is required</span>
+          }
+
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail" class="form-label">Email</label>
+          <input type="email" formControlName="email" class="form-control" id="exampleInputEmail" placeholder="user@...">
+          @if (saveCustomerForm.controls['email'].touched && saveCustomerForm.controls['email'].errors?.['required']) {
+            <span class="text-danger">email is required</span>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="exampleInputPassword" class="form-label">password</label>
+          <input type="password" formControlName="password" class="form-control" id="exampleInputPassword" placeholder="......">
+          @if (saveCustomerForm.controls['password'].touched && saveCustomerForm.controls['password'].errors?.['required']) {
+            <span class="text-danger">password is required</span>
+          }
+        </div>
+        <button [disabled]="!saveCustomerForm.valid" type="submit" class="btn btn-primary">add Customer</button>
+      </form>
+    </div>
+  </div>
+</div>
